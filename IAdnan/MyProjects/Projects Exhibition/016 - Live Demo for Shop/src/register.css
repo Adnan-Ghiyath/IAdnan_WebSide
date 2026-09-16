@@ -1,0 +1,229 @@
+/* ============================================================
+   أطياب الجاسم — نافذة التسجيل / تسجيل الدخول (RegisterScreen)
+
+   الشاشة نفسها تستخدم الأصناف المشتركة من src/theme.css
+   (.screen / .screen-panel / .screen-head / .screen-body) وهذا الملف
+   يضيف محتواها فقط: الحقول + زر جوجل الدائري + زر التسجيل + زر
+   «لديّ حساب بالفعل».
+
+   ملاحظة فخّ الخصوصية (مهم): المنصّة تحقن
+     button:not([disabled]) { color: inherit } بخاصّية (0,1,1)، لذلك كل
+   قاعدة لون لزر هنا مكتوبة بمُحدِّد يحمل #registerScreen.
+
+   الألوان كلها من متغيّرات theme.css فتعمل في الوضعين الليلي والنهاري.
+   ============================================================ */
+
+#registerScreen .rg-panel { width: min(468px, 100%); }
+
+#registerScreen .rg-body {
+  padding: 22px 20px 18px;
+  text-align: right;
+}
+
+/* ---------- رأس النافذة ---------- */
+#registerScreen .rg-head { text-align: center; margin-bottom: 16px; }
+#registerScreen .rg-badge {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--line);
+}
+#registerScreen .rg-badge svg { width: 21px; height: 21px; }
+#registerScreen .rg-title { margin: 0 0 6px; font-size: 19.5px; font-family: var(--font-head); color: var(--fg); }
+#registerScreen .rg-sub { margin: 0; font-size: 13.4px; line-height: 1.68; color: var(--muted); }
+
+/* ---------- الحقول ---------- */
+#registerScreen .rg-form { display: grid; gap: 11px; }
+#registerScreen .rg-field { display: grid; gap: 5px; }
+#registerScreen .rg-label { font-size: 13px; color: var(--muted); }
+#registerScreen .rg-pass { position: relative; display: block; }
+
+#registerScreen .rg-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-align: left;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+#registerScreen .rg-input::placeholder { color: var(--muted-2); }
+#registerScreen .rg-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+#registerScreen .rg-pass .rg-input { padding-left: 48px; }
+
+#registerScreen .rg-eye {
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-2);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+#registerScreen .rg-eye:hover { color: var(--gold); background: var(--gold-soft); }
+#registerScreen .rg-eye svg { width: 18px; height: 18px; }
+
+#registerScreen .rg-err { font-size: 12.8px; color: var(--price-old); line-height: 1.6; }
+#registerScreen .rg-field.is-bad .rg-input { border-color: var(--price-old); }
+#registerScreen .rg-field.is-bad .rg-label { color: var(--price-old); }
+
+/* ---------- «أو» ---------- */
+#registerScreen .rg-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 11px;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+#registerScreen .rg-or::before,
+#registerScreen .rg-or::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+/* ---------- زر جوجل (دائرة + نص) ---------- */
+#registerScreen .rg-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+}
+#registerScreen .rg-google:hover { border-color: var(--gold); box-shadow: 0 14px 30px -24px rgba(94, 72, 28, 0.7); }
+#registerScreen .rg-google:active { transform: translateY(1px); }
+#registerScreen .rg-google-circle {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.55);
+}
+#registerScreen .rg-google-circle svg { width: 20px; height: 20px; }
+#registerScreen .rg-google-text { flex: 1 1 auto; text-align: right; }
+#registerScreen .rg-google-chip {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 11.5px;
+}
+
+/* ---------- الأزرار الرئيسية ---------- */
+#registerScreen .rg-form { margin-bottom: 0; }
+#registerScreen .rg-actions { display: grid; gap: 10px; margin-top: 14px; }
+
+#registerScreen .rg-submit {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: var(--on-gold);
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: filter 0.24s ease, transform 0.24s ease;
+}
+#registerScreen .rg-submit:hover { filter: brightness(1.06); }
+#registerScreen .rg-submit:active { transform: translateY(1px); }
+#registerScreen .rg-submit svg { width: 17px; height: 17px; }
+#registerScreen .rg-submit[disabled] { opacity: 0.6; cursor: default; }
+
+#registerScreen .rg-switch {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.24s ease, border-color 0.24s ease;
+}
+#registerScreen .rg-switch:hover { background: var(--gold-soft); border-style: solid; }
+#registerScreen .rg-switch b { font-weight: 700; }
+
+/* ---------- ملاحظات أسفل النموذج ---------- */
+#registerScreen .rg-note {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.2px;
+  line-height: 1.66;
+  color: var(--muted-2);
+}
+#registerScreen .rg-note svg { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 3px; color: var(--gold); }
+
+/* ---------- حالة «مسجّل الدخول» ---------- */
+#registerScreen .rg-logged { text-align: center; display: grid; gap: 6px; }
+#registerScreen .rg-avatar {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold-grad);
+  color: var(--on-gold);
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 700;
+}
+#registerScreen .rg-logged-mail { margin: 0; font-size: 16px; color: var(--fg); direction: ltr; }
+#registerScreen .rg-logged-sub { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+
+/* ---------- الجوال ---------- */
+@media (max-width: 520px) {
+  #registerScreen .rg-body { padding: 16px 14px 14px; }
+  #registerScreen .rg-head { margin-bottom: 13px; }
+  #registerScreen .rg-badge { width: 40px; height: 40px; margin-bottom: 8px; }
+  #registerScreen .rg-title { font-size: 18px; }
+  #registerScreen .rg-google { padding: 6px 12px 6px 7px; }
+  #registerScreen .rg-google-circle { width: 34px; height: 34px; }
+  #registerScreen .rg-submit { height: 48px; }
+}
