@@ -1,0 +1,363 @@
+/* ============================================================
+   أطياب الجاسم — صفحة القائمة (listing: العطور + البخور)
+   تُحمَّل بعد theme.css، وتخص صفحة القائمة وحدها:
+   رأس الصفحة + شريط التصنيفات/الترتيب + شبكة البطاقات
+   (نفس التنسيقات تخدم #perfumes و #incense)
+   ============================================================ */
+
+/* ---------- الشريط الثابت: التصنيفات + الترتيب (أسفل الهيدر مباشرة) ---------- */
+.shop-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 900;
+  padding: 12px 0 14px;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+  box-shadow: 0 22px 44px -42px rgba(20, 16, 10, 0.9);
+}
+
+/* أزرار التصنيف الأربعة — روابط نصية بسيطة في صف واحد */
+.collections {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 30px;
+}
+.collections .col-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 2px 9px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--fg);
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 15.5px;
+  line-height: 1.35;
+  letter-spacing: 0.1px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.collections .col-btn::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold-grad);
+  transform: scaleX(0);
+}
+.collections .col-btn:hover { color: var(--gold); }
+.collections .col-btn[aria-pressed="true"] { color: var(--gold); }
+.collections .col-btn[aria-pressed="true"]::after { transform: scaleX(1); }
+
+/* الصف السفلي: القائمة المنسدلة ملتصقة باليمين دائماً + عدّاد النتائج */
+.shop-bar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.result-line {
+  margin: 0;
+  order: 2;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.result-line b { color: var(--gold); font-weight: 800; font-size: 15px; }
+
+/* ---------- القائمة المنسدلة (الترتيب) ---------- */
+.sort { position: relative; flex: 0 0 auto; order: 1; }
+.sort-select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: auto;
+  max-width: 100%;
+  padding: 10px 18px;
+  padding-inline-end: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.sort-select:hover { border-color: var(--gold); background: var(--gold-soft); }
+.sort::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 17px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-inline-end: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* ---------- grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: clamp(14px, 1.9vw, 26px);
+  padding: clamp(24px, 3.4vw, 40px) 0 clamp(20px, 3vw, 34px);
+}
+.grid-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0 60px;
+  font-size: 15px;
+}
+
+/* ---------- card ---------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.card:hover,
+.card:focus-within {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 32px 60px -36px rgba(94, 72, 28, 0.55);
+}
+
+/* the whole card is clickable (→ product page) without nesting interactive tags */
+.card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+.card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--media-bg);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 84' fill='none' stroke='%23c9a24a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M26 30v-6h12v6'/%3E%3Crect x='18' y='30' width='28' height='46' rx='9'/%3E%3Cpath d='M30 24v-5h4v5'/%3E%3Cpath d='M18 48h28'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 34%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card-media.is-empty::after { opacity: 0.5; }
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 9%;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card-media.is-empty img { display: none; }
+.card:hover .card-media img { transform: scale(1.045); }
+
+/* لمعة خفيفة أثناء انتظار الصورة */
+.card-media.is-loading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(100deg, transparent 22%, rgba(201, 162, 74, 0.11) 45%, transparent 68%);
+  background-size: 220% 100%;
+  animation: mediaShimmer 1.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes mediaShimmer {
+  from { background-position: 130% 0; }
+  to { background-position: -130% 0; }
+}
+
+/* black "هنا عرض" rectangle on the card edge */
+.card-offer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 3;
+  padding: 7px 15px;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  border-end-end-radius: 12px;
+  box-shadow: 0 12px 24px -16px rgba(20, 16, 10, 0.8);
+}
+
+/* heart — bottom-left of the image */
+.wish-btn {
+  position: absolute;
+  inset-block-end: 11px;
+  inset-inline-end: 11px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.wish-btn:hover { color: var(--heart); border-color: var(--heart); transform: translateY(-2px); }
+.wish-btn svg { width: 20px; height: 20px; }
+.wish-btn[aria-pressed="true"] {
+  color: #fff;
+  background: var(--heart);
+  border-color: transparent;
+}
+.wish-btn[aria-pressed="true"] svg { fill: currentColor; }
+.wish-btn.is-pop { animation: wishPop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes wishPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- card body ---------- */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  padding: 15px 16px 18px;
+}
+.card-name {
+  font-size: 16.5px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.45;
+}
+.card-desc {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+}
+.card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.price-now {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--gold);
+  line-height: 1.2;
+}
+.price-now small { font-size: 12.5px; font-weight: 600; }
+.price-old {
+  font-size: 13.5px;
+  color: var(--muted-2);
+  text-decoration: line-through;
+  text-decoration-color: rgba(196, 66, 60, 0.6);
+  text-decoration-thickness: 1.5px;
+}
+
+.btn-cart {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: var(--on-gold);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -20px rgba(168, 127, 47, 0.95);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.btn-cart:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-cart:active { transform: translateY(0) scale(0.99); }
+.btn-cart svg { width: 16px; height: 16px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .shop-bar { padding: 10px 0 12px; }
+  .collections { gap: 4px 20px; }
+  .collections .col-btn { padding: 4px 2px 8px; font-size: 14px; }
+  .shop-bar-foot { margin-top: 6px; }
+}
+
+@media (max-width: 560px) {
+  .grid { gap: 12px; padding-top: 20px; }
+  .card { border-radius: 15px; }
+  .card-body { padding: 12px 12px 14px; gap: 5px; }
+  .card-name { font-size: 14.5px; }
+  .card-desc { font-size: 12.5px; min-height: 2.9em; }
+  .price-now { font-size: 16.5px; }
+  .price-now small { font-size: 11px; }
+  .price-old { font-size: 12px; }
+  .btn-cart { padding: 10px 12px; font-size: 13px; gap: 6px; }
+  .btn-cart svg { width: 14px; height: 14px; }
+  .card-offer { padding: 6px 12px; font-size: 11.5px; }
+  .wish-btn { width: 36px; height: 36px; inset-block-end: 9px; inset-inline-end: 9px; }
+  .wish-btn svg { width: 17px; height: 17px; }
+  .collections { display: grid; grid-template-columns: repeat(2, 1fr); justify-items: center; gap: 6px 22px; }
+  .collections .col-btn { font-size: 13.5px; padding: 3px 2px 7px; }
+  .shop-bar { padding: 8px 0 10px; }
+  .shop-bar-foot { margin-top: 7px; }
+  .result-line { font-size: 12px; }
+  .sort-select { font-size: 13px; padding: 8px 13px; padding-inline-end: 32px; }
+  .sort::after { inset-inline-end: 14px; }
+}

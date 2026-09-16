@@ -1,0 +1,601 @@
+/* ============================================================
+   أطياب الجاسم — صفحة عربة التسوق + الفاتورة (#cart)
+
+   التخطيط (RTL): عمود «القطع» أولاً ليأتي في أقصى اليمين (يأخذ ~65% من
+   عرض المحتوى)، وعمود «الفاتورة والكوبون» على اليسار.
+
+   تنبيه: المنصّة تحقن ‎button:not([disabled]) { color: inherit }‎ بأولوية
+   (0,1,1)، لذلك كل زر هنا بمُحدِّد مركّب (.ct .ct-x) وإلا سيُهمَل لونه.
+   ============================================================ */
+
+.ct { padding: 8px 0 72px; }
+
+/* ---------- شريط الرجوع + العنوان ---------- */
+.ct-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 22px 0 16px;
+}
+
+.ct-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1;
+  box-shadow: var(--shadow-card);
+  transition: color 0.28s ease, border-color 0.28s ease, background 0.28s ease, transform 0.28s ease;
+}
+.ct-back:hover { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); transform: translateY(-2px); }
+.ct-back svg { width: 18px; height: 18px; }
+
+.ct-crumb { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.ct-crumb b { color: var(--fg); }
+
+.ct-head { margin: 0 0 clamp(18px, 2.6vw, 28px); }
+.ct-head h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 8px; }
+.ct-sub { color: var(--muted); font-size: 15.5px; max-width: 68ch; margin: 0; }
+
+/* ---------- الشبكة: يمين = القطع، يسار = الفاتورة ---------- */
+.ct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 372px);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ============================================================
+   1) مستطيل القطع (اليمين)
+   ============================================================ */
+.ct-panel {
+  padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.ct-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ct-panel-head h2 {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ct-count {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.ct .ct-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.26s ease, border-color 0.26s ease, background 0.26s ease;
+}
+.ct .ct-clear:hover { color: var(--price-old); border-color: var(--price-old); background: rgba(196, 66, 60, 0.08); }
+.ct .ct-clear svg { width: 15px; height: 15px; }
+
+/* ---------- قطعة ---------- */
+.ct-items { display: flex; flex-direction: column; }
+
+.ct-item {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--line-soft);
+}
+.ct-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.ct-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: var(--media-bg);
+}
+.ct-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.ct-thumb:hover img { transform: scale(1.05); }
+.ct-thumb-off {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ct-body { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+
+.ct-line1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ct-name { margin: 0; font-size: clamp(16px, 1.5vw, 19px); }
+.ct-name a:hover { color: var(--gold); }
+.ct-offer {
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  background: var(--gold-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+  line-height: 1.5;
+}
+
+.ct-meta { margin: 0; font-size: 13px; color: var(--muted); }
+
+.ct-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.ct-badge {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 3px 10px;
+  line-height: 1.6;
+}
+.ct-badge-pct { color: var(--price-old); background: rgba(196, 66, 60, 0.1); border: 1px solid rgba(196, 66, 60, 0.28); }
+.ct-badge-save { color: var(--price-now); background: var(--save-bg); border: 1px solid var(--save-line); }
+.ct-badge-plain { color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); }
+
+.ct-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 2px; }
+
+.ct-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.ct .ct-qty button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 19px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.24s ease, color 0.24s ease;
+}
+.ct .ct-qty button:hover { background: var(--gold-soft); color: var(--gold); }
+.ct .ct-qty input {
+  width: 44px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--fg);
+}
+
+.ct-money { display: flex; flex-direction: column; line-height: 1.35; margin-inline-start: auto; }
+.ct-line-total { font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--price-now); }
+.ct-line-total small { font-size: 12px; font-weight: 600; }
+.ct-line-old {
+  font-size: 12.5px;
+  color: var(--muted-2);
+  text-decoration: line-through;
+  text-decoration-color: rgba(196, 66, 60, 0.6);
+  text-decoration-thickness: 1.4px;
+}
+
+.ct .ct-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.26s ease, background 0.26s ease;
+}
+.ct .ct-remove:hover { color: var(--price-old); background: rgba(196, 66, 60, 0.08); }
+.ct .ct-remove svg { width: 15px; height: 15px; }
+
+.ct-foot-note {
+  display: flex;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-soft);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.ct-foot-note svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 4px; color: var(--gold); }
+.ct-foot-note a { color: var(--gold); font-weight: 600; }
+
+/* ============================================================
+   2) عمود الفاتورة (اليسار)
+   ============================================================ */
+.ct-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: calc(var(--header-h) + 18px);
+}
+
+.ct-card {
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.ct-inv-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ct-inv-kicker {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.ct-inv-head h3 { margin: 0; font-size: 20px; }
+.ct-inv-no {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  direction: ltr;
+}
+.ct-inv-no b { color: var(--gold); }
+
+.ct-lines { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.ct-lines li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14.5px; color: var(--muted); }
+.ct-lines li b { font-family: var(--font-head); font-weight: 700; color: var(--fg); }
+.ct-lines li.is-cut b { color: var(--price-now); }
+.ct-lines li.is-vat { font-size: 13px; }
+.ct-lines em { font-style: normal; font-size: 11.5px; color: var(--muted-2); }
+.ct-lines .ct-free { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--price-now); }
+
+.ct-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+}
+.ct-total > span { font-family: var(--font-head); font-weight: 700; font-size: 15px; }
+.ct-total > b { font-family: var(--font-head); font-weight: 800; font-size: 24px; color: var(--gold); }
+.ct-total > b small { font-size: 14px; font-weight: 700; }
+
+.ct-saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--price-now);
+}
+.ct-saved svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.ct-saved b { font-family: var(--font-head); }
+
+.ct-ship-note { display: flex; gap: 8px; margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.ct-ship-note svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 4px; color: var(--gold); }
+.ct-ship-note b { color: var(--fg); font-family: var(--font-head); }
+
+.ct .ct-send {
+  width: 100%;
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.26s ease, color 0.26s ease, transform 0.26s ease;
+}
+.ct .ct-send:hover { background: var(--gold); color: var(--on-gold); transform: translateY(-1px); }
+.ct .ct-send svg { width: 17px; height: 17px; }
+
+.ct-notice {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  animation: ctNotice 0.32s ease both;
+}
+.ct-notice b { display: block; font-family: var(--font-head); font-size: 14px; margin-bottom: 2px; }
+.ct-notice svg { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 5px; }
+.ct-notice.is-warn { background: rgba(201, 138, 31, 0.1); border: 1px solid rgba(201, 138, 31, 0.34); }
+.ct-notice.is-warn svg { color: var(--stock-low); }
+.ct-notice.is-info { background: rgba(196, 66, 60, 0.08); border: 1px solid rgba(196, 66, 60, 0.28); }
+.ct-notice.is-info svg { color: var(--price-old); }
+.ct-notice.is-ok { background: var(--save-bg); border: 1px solid var(--save-line); }
+.ct-notice.is-ok svg { color: var(--price-now); }
+
+/* ---------- الدفع ---------- */
+.ct-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.ct-label { font-family: var(--font-head); font-weight: 700; font-size: 13.5px; }
+.ct .ct-select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  cursor: pointer;
+}
+.ct .ct-select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.ct .ct-pay-btn { width: 100%; margin-top: 4px; }
+.ct .ct-pay-btn svg { width: 16px; height: 16px; }
+.ct-secure { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.ct-secure svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--price-now); }
+
+/* بطاقة الدفع المستقلة (تأتي بعد بطاقة الكوبون — انظر render في src/cart.js) */
+.ct-pay-card h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 19px; }
+.ct-pay-card h3 svg { width: 19px; height: 19px; color: var(--gold); }
+.ct-pay-card .ct-pay { margin-top: 14px; padding-top: 0; border-top: 0; }
+.ct-pay-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ct-pay-total b { font-family: var(--font-head); font-weight: 800; font-size: 20px; color: var(--gold); }
+.ct-pay-total b small { font-size: 13px; font-weight: 700; }
+
+/* ---------- الكوبونات ---------- */
+.ct-coupon h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; font-size: 19px; }
+.ct-coupon h3 svg { width: 19px; height: 19px; color: var(--gold); }
+.ct-coupon-sub { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+
+.ct-coupon-form { display: flex; gap: 9px; }
+.ct .ct-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+.ct .ct-input::placeholder { color: var(--muted-2); }
+.ct .ct-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.ct .ct-apply {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--gold-grad);
+  color: var(--on-gold);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: filter 0.26s ease, transform 0.26s ease;
+}
+.ct .ct-apply:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.ct-applied {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--save-bg);
+  border: 1px solid var(--save-line);
+  font-size: 13.5px;
+}
+.ct-applied > svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--price-now); }
+.ct-applied > span { flex: 1 1 auto; min-width: 0; }
+.ct-applied b { color: var(--price-now); font-family: var(--font-head); margin-inline-end: 8px; }
+.ct .ct-applied button {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.24s ease, border-color 0.24s ease;
+}
+.ct .ct-applied button:hover { color: var(--price-old); border-color: var(--price-old); }
+
+.ct-coupon-msg { margin: 10px 0 0; font-size: 13px; }
+.ct-coupon-msg.is-bad { color: var(--price-old); }
+.ct-coupon-msg.is-ok { color: var(--price-now); }
+.ct-coupon-hint { margin: 12px 0 0; font-size: 12.5px; color: var(--muted-2); }
+.ct .ct-code {
+  margin: 4px 4px 0 0;
+  padding: 3px 9px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.24s ease, border-color 0.24s ease;
+}
+.ct .ct-code:hover { background: var(--gold-soft); border-style: solid; border-color: var(--gold); }
+
+/* ============================================================
+   3) العربة الفارغة
+   ============================================================ */
+.ct-empty {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: clamp(30px, 6vw, 54px) clamp(18px, 4vw, 42px);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-card);
+}
+.ct-empty-ic {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  border-radius: 22px;
+  background: var(--gold-soft);
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+.ct-empty-ic svg { width: 34px; height: 34px; }
+.ct-empty h3 { font-size: clamp(20px, 2.6vw, 26px); }
+.ct-empty p { color: var(--muted); max-width: 42ch; margin: 6px auto 20px; }
+
+/* ============================================================
+   4) شارة العدد فوق أيقونة العربة (حمراء)
+   ============================================================ */
+#cartCount {
+  background: #d0352d;
+  color: #ffffff;
+  box-shadow: 0 6px 14px -6px rgba(20, 16, 10, 0.65);
+}
+html[data-theme="night"] #cartCount { background: #e2564f; }
+#cartCount.is-pop { animation: cartPop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+@keyframes cartPop {
+  0% { transform: scale(0.55); }
+  60% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+@keyframes ctNotice {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   5) الاستجابة للشاشات
+   ============================================================ */
+@media (max-width: 1000px) {
+  .ct-grid { grid-template-columns: minmax(0, 1fr); }
+  .ct-aside { position: static; }
+}
+
+@media (max-width: 700px) {
+  .ct { padding-bottom: 56px; }
+  .ct-item { grid-template-columns: 92px minmax(0, 1fr); }
+  .ct-actions { gap: 10px; }
+  .ct-money { margin-inline-start: 0; }
+  .ct .ct-remove span { display: none; }
+  .ct .ct-remove { padding: 8px 10px; }
+  .ct-panel { border-radius: 20px; }
+}
+
+@media (max-width: 560px) {
+  .ct-top { padding: 16px 0 12px; }
+  .ct-crumb { display: none; }
+  .ct-item { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 15px 0; }
+  .ct .ct-qty button { width: 38px; height: 38px; font-size: 18px; }
+  .ct .ct-qty input { width: 36px; }
+  .ct-badge { font-size: 11.5px; padding: 3px 8px; }
+  .ct .ct-input, .ct .ct-select { font-size: 16px; } /* يمنع تكبير iOS التلقائي */
+  .ct .ct-clear span { display: none; }
+  .ct .ct-clear { padding: 8px 10px; }
+  .ct-total > b { font-size: 21px; }
+  .ct .ct-pay-btn { padding: 14px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-notice { animation: none; }
+  #cartCount.is-pop { animation: none; }
+  .ct-thumb img, .ct-back, .ct .ct-send, .ct .ct-apply { transition: none; }
+}
