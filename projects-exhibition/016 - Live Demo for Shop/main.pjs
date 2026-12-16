@@ -1,0 +1,7 @@
+$meta
+  title = أطياب الجاسم — العطور والبخور
+  description = متجر أطياب الجاسم: عطور شرقية وبخور فاخر — تشكيلة العطور (20 عطراً) والبخور (12 صنفاً) مع التفاصيل والأسعار والتقييمات وعربة التسوق.
+  tags = عطور, بخور, متجر عطور, أطياب الجاسم, perfume, incense, oud
+  image = https://user.uploads.dev/file/70de2a5c90d246d1d4a7b5c9d03a06ec.png
+
+commentsPlugin = {import:comments-plugin}
