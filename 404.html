@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Adnan Ghiyath</title>
+    <!-- SPA fallback for GitHub Pages (spa-github-pages, pathSegmentsToKeep = 0
+         because the site is served from the root of iadnan.com):
+         any unknown path (e.g. /commerce/pricing) is encoded into a
+         query string and redirected to /, where index.html restores
+         the clean URL — so NO '#' ever appears in the address bar. -->
+    <script type="text/javascript">
+      var pathSegmentsToKeep = 0;
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').join('/') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
