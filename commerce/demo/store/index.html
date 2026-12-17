@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d0f" />
+    <!-- ★ اسم أيقونة الشاشة الرئيسية عند «إضافة إلى الشاشة الرئيسية»
+      (آيفون/أندرويد): نفس اسم المتجر — مع apple-touch-icon والـmanifest الحالي. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="أطياب الجاسم" />
+    <meta name="application-name" content="أطياب الجاسم" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- ★ CSP: تخفيف أثر XSS (التوكنات في localStorage) — تسمح فقط بمضيفات الموقع:
+         سكربتات الموقع + جوجل (الدخول) + esm.sh (PDF) + inline الضروري (weak-device/onload).
+         v4: أُضيف 'wasm-unsafe-eval' لأن مفكك meshopt داخل three.js يترجم WASM عبر
+         WebAssembly.instantiate — بدونه تفشل المبخرة (CompilerError) رغم سماح blob:.
+         وأُضيف blob:/data: إلى connect-src لأن three.js يحمّل النماذج والخامات عبر
+         روابط Blob — بدونها تُحجب الخامة فيظهر النموذج أبيض بلا ألوان.
+         أي سكربت من مضيف غريب يُحجب قبل أن يسرق الجلسة. عدّل connect-src عند تثبيت دومين API الإنتاج. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://apis.google.com https://www.gstatic.com https://esm.sh 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://drive.google.com https://*.googleusercontent.com https://user.uploads.dev; connect-src 'self' blob: data: https://user.uploads.dev https://fcm.googleapis.com https://firebaseinstallations.googleapis.com https://*.ngrok-free.dev https://accounts.google.com https://esm.sh https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <!-- أيقونة الموقع: الشعار الدائري الذهبي (ملفات حقيقية قابلة للزحف —
+      غوغل لا يقرأ data: URI، فكان يعرض كرة أرضية عامة بدل الشعار) -->
+    <title>أطياب الجاسم | عطور وعود وبخور فاخر في الإمارات</title>
+    <meta
+      name="description"
+      content="تسوق من أطياب الجاسم أجود العطور والعود والبخور بأسعار مناسبة، مع توصيل داخل الإمارات."
+    />
+    <!-- NOTE (IAdnan embed fix): the shipped hash->clean-path conversion
+      script was REMOVED in this embedded copy. It rewrote
+      store/index.html#/makeup to /makeup before React booted, which
+      (a) cleared the hash the HashRouter reads on first load under a
+      subpath, and (b) re-based every relative ./ asset against the
+      domain root. The demo build routes by hash on purpose. -->
+    <!-- ★ SEO: بطاقات المشاركة والفهرسة (تُحدَّث لكل صفحة عبر usePageMeta) -->
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="أطياب الجاسم" />
+    <meta property="og:title" content="أطياب الجاسم | عطور وعود وبخور فاخر في الإمارات" />
+    <meta
+      property="og:description"
+      content="تسوق من أطياب الجاسم أجود العطور والعود والبخور بأسعار مناسبة، مع توصيل داخل الإمارات."
+    />
+    <meta property="og:url" content="https://iadnan.com/commerce/demo/store/" />
+    <meta property="og:locale" content="ar_AE" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="أطياب الجاسم | عطور وعود وبخور فاخر في الإمارات" />
+    <meta
+      name="twitter:description"
+      content="تسوق من أطياب الجاسم أجود العطور والعود والبخور بأسعار مناسبة، مع توصيل داخل الإمارات."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "أطياب الجاسم",
+        "alternateName": "Atyab Al-Jasem",
+        "url": "https://iadnan.com/commerce/demo/store/"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "أطياب الجاسم",
+        "alternateName": "Atyab Al-Jasem",
+        "url": "https://iadnan.com/commerce/demo/store/"
+      }
+    </script>
+
+    <!-- الخطوط: 3 عائلات بالأوزان المستخدمة فعلاً فقط (كانت 11 ملفاً ~286KB).
+      المستخدم فعلياً: 700 (116×) و800 (68×) و600 (35×) و900 (9×).
+      أميري للزخرفة (700 فقط) + القاهرة للنصوص (600/700/800) + تجوال للعناوين (700/800/900).
+      media=print trick + display=swap = لا حجب للرسم. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- dns-prefetch للمصادر تحت الطيّ فقط (بلا preconnect حتى لا نسرق اتصال الـLCP) -->
+    <link rel="dns-prefetch" href="https://user.uploads.dev" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Tajawal:wght@700;800;900&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Tajawal:wght@700;800;900&display=swap"
+      />
+    </noscript>
+    <!-- ★ defer: كان يحجب الرسم 460ms (render-blocking). يُقرأ وقت التشغيل فقط. -->
+    <script src="./atyab-config.js" defer></script>
+    <!-- ★ FCM: إعداد مشروع Firebase + مفتاح VAPID العلني (الإنتاج يستبدل هذا الملف فقط — بلا كود). -->
+    <script src="./fcm-config.js" defer></script>
+    <!-- ★ weak-device قبل أول رسم: أجهزة التوفير/الضعيفة تُطفئ الأنيميشن
+      اللانهائية (box-shadow/background-position) التي تُجبر إعادة الرسم
+      كل إطار. بلا وميض: الكلاس يُزرع قبل أن يرسم المتصفح أي شيء. -->
+    <script>
+      try {
+        var __c = (navigator && navigator.connection) || {};
+        var __weak = !!__c.saveData || /^(slow-2g|2g|3g)$/.test(__c.effectiveType || "") ||
+          (navigator && Number(navigator.hardwareConcurrency || 8) <= 4);
+        if (__weak) document.documentElement.classList.add("weak-device");
+      } catch (e) {}
+    </script>
+  <meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="./index.css"><script type="module" src="./index.js"></script></head>
+  <body>
+    <!-- ★ هيرو ثابت (prerender): أول رسم لا ينتظر React.
+      عنصر LCP (نص hero-lead) يُرسم مع CSS مباشرة بدل انتظار تنزيل
+      main.js وتحليله (~3.6s مهلة عرض). React يستبدله بالمكوّن الحي
+      عند الإقلاع بنفس الأصناف تماماً (بلا CLS). زائر الضيف يرى زر
+      «سجل الآن»؛ المسجّل يُصحَّح زرّه لحظة الإقلاع. -->
+    <div id="root"></div>
+  </body>
+</html>

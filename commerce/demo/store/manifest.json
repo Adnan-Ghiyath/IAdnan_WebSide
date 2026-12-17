@@ -1,0 +1,12 @@
+{
+  "short_name": "أطياب الجاسم",
+  "name": "أطياب الجاسم — العطور والبخور",
+  "description": "متجر أطياب الجاسم: عطور شرقية وبخور فاخر — تشكيلة العطور والعود والبخور.",
+  "gcm_sender_id": "103953800507",
+  "start_url": ".",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#0d0d0f",
+  "background_color": "#f5f2ea"
+}
