@@ -113,5 +113,29 @@
       عند الإقلاع بنفس الأصناف تماماً (بلا CLS). زائر الضيف يرى زر
       «سجل الآن»؛ المسجّل يُصحَّح زرّه لحظة الإقلاع. -->
     <div id="root"></div>
-  </body>
+  <script>
+/* Clothes product gallery: auto-advance images every 3s + land at top when a product opens */
+(function(){
+  var timer=null;
+  function advance(){
+    var g=document.querySelector('.clothes-gallery'); if(!g) return;
+    var btns=g.querySelectorAll('button'); if(btns.length<2) return;
+    var idx=0; btns.forEach(function(b,i){ if(b.classList.contains('on')) idx=i; });
+    btns[(idx+1)%btns.length].click();
+  }
+  function restart(){ if(timer) clearInterval(timer); timer=setInterval(advance,3000); }
+  document.addEventListener('pointerdown',function(e){ try{ if(e.target.closest&&e.target.closest('.clothes-gallery')) restart(); }catch(_){} },true);
+  restart();
+  var last='';
+  function toTop(){ [0,80,350,900].forEach(function(d){ setTimeout(function(){ try{window.scrollTo({top:0,behavior:'instant'});}catch(e){ try{window.scrollTo(0,0);}catch(_){} } },d); }); }
+  function check(){
+    var h=window.location.hash||'';
+    if(h!==last){ var prev=last; last=h; if(h.indexOf('/product/')>=0&&prev!==h) toTop(); }
+  }
+  window.addEventListener('hashchange',check);
+  setInterval(check,250);
+  check();
+})();
+</script>
+</body>
 </html>

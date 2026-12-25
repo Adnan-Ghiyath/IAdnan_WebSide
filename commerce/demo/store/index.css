@@ -9,9 +9,10 @@
 /* IAdnan owner approved (round 15): luxury centered mobile header, even bigger logo */
 @media (max-width:900px){.clothes-side-logo{flex-direction:column!important;text-align:center;padding-top:10px}.clothes-side-logo .cl-logo-circ{width:140px;height:140px;padding:10px}.clothes-side-logo strong{font-size:26px}.clothes-nav{justify-content:center}.clothes-nav-btn{padding:10px 16px}.clothes-side-foot{justify-content:center}}
 
-/* Clothes edition mobile usability (≤900px, the clothes breakpoint): 44px tap
-   targets + gentle scroll-snap on the horizontal strips. Scoped to clothes-*
-   classes only (other editions unaffected). */
+/* Perchance port — Clothes edition mobile usability (≤900px, the
+   clothes breakpoint): 44px tap targets + gentle scroll-snap on the
+   horizontal strips. Scoped to clothes-* classes only (other editions
+   unaffected). Remove this block to revert. */
 @media (max-width:900px){
   .clothes-side-foot .clothes-nav-btn,.clothes-nav .clothes-nav-btn{min-height:44px}
   .clothes-sortpill{min-height:44px}
@@ -22,10 +23,10 @@
   .clothes-subnav a{scroll-snap-align:start}
 }
 
-/* Clothes mobile DESIGN 3 "compact fast" (owner choice 3, ≤900px only):
+/* Perchance port — Clothes mobile DESIGN 3 "compact fast" (owner choice 3, ≤900px only):
    small-logo top row, compact hero, scrollable sort rail, dense portrait cards,
    circular quick-add (+) on card media, fixed bottom tab bar (side-foot).
-   Scoped to clothes-* classes; other editions unaffected. */
+   Scoped to clothes-* classes; other editions unaffected. Remove to revert. */
 @media (max-width:900px){
   .clothes-side{padding:10px 12px 6px;gap:2px;background:#fffaf2;color:#20150c}
   .clothes-side-logo{flex-direction:row!important;justify-content:flex-start;text-align:start;gap:10px;padding:2px 2px 8px}
@@ -52,4 +53,32 @@
   .clothes-side-foot .clothes-nav-btn{flex:1 0 auto;min-width:64px;flex-direction:column;gap:2px;color:#5b4630;font-size:11px;padding:7px 8px;border-radius:12px}
   .clothes-main{padding-bottom:100px}
   .clothes-foot{padding-bottom:86px}
+}
+
+/* Clothes mobile refinements (owner phone test): big circular logo filling the
+   empty header side, clean product top strip (price + add + share only),
+   men/women category buttons fixed above the bottom tab bar whose lists open
+   upward (vertical). ≤900px only, clothes-* scoped. */
+@media (max-width:900px){
+  .clothes-side-logo{justify-content:space-between}
+  .clothes-side-logo .cl-logo-circ{order:2;width:80px;height:80px;padding:8px;flex:none}
+  .clothes-side-logo strong{font-size:19px}
+  .clothes-nav>div{display:block!important;position:fixed;bottom:92px;z-index:85;width:calc(50% - 18px)}
+  .clothes-nav>div:nth-child(2){inset-inline-start:12px}
+  .clothes-nav>div:nth-child(3){inset-inline-end:12px}
+  .clothes-nav>div>.clothes-nav-btn{width:100%;justify-content:center;background:#fff;border:1px solid var(--cl-line);color:#3d2c19;box-shadow:0 6px 18px rgba(60,35,10,.14)}
+  .clothes-nav>div>.clothes-nav-btn.on{background:#20150c;color:#fdf6e7}
+  .clothes-nav>div .clothes-subnav{position:absolute;bottom:calc(100% + 8px);inset-inline:0;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--cl-line);border-radius:16px;padding:8px;box-shadow:0 -10px 30px rgba(60,35,10,.18);max-height:52vh;overflow-y:auto}
+  .clothes-nav>div .clothes-subnav a{display:block;padding:11px 12px;border-radius:10px;color:#3d2c19;text-decoration:none;font-weight:700;font-size:14px}
+  .clothes-nav>div .clothes-subnav a.on{background:#f7ecda;color:#b3541e}
+  .clothes-main{padding-bottom:150px}
+  .clothes-foot{padding-bottom:140px}
+  .clothes-detail-top{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+  .clothes-detail-top>a:first-child,.clothes-detail-top>button:first-of-type{display:none}
+  .clothes-detail-top .cl-top-price{flex:none}
+  .clothes-detail-top .cl-top-price b{font-size:19px;color:#b3541e}
+  .clothes-detail-top .cl-top-price del{font-size:13px;color:#b09a7d}
+  .clothes-detail-top>button:nth-of-type(2){flex:1;white-space:nowrap;background:#b3541e;color:#fff;border:0;border-radius:999px;min-height:48px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .clothes-detail-top>button:nth-of-type(3){flex:none;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--cl-line);color:#5b3a1e;display:inline-flex;align-items:center;justify-content:center;font-size:0}
+  .clothes-detail-top>button:nth-of-type(3) svg{width:21px;height:21px}
 }
