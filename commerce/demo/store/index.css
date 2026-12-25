@@ -61,7 +61,8 @@
    upward (vertical). ≤900px only, clothes-* scoped. */
 @media (max-width:900px){
   .clothes-side-logo{justify-content:space-between}
-  .clothes-side-logo .cl-logo-circ{order:2;width:80px;height:80px;padding:8px;flex:none}
+  .clothes-side-logo .cl-logo-circ{order:2;width:118px;height:118px;padding:2px;flex:none;overflow:hidden}
+  .clothes-side-logo .cl-logo-circ img{width:128%;height:128%;max-width:none}
   .clothes-side-logo strong{font-size:19px}
   .clothes-nav>div{display:block!important;position:fixed;bottom:92px;z-index:85;width:calc(50% - 18px)}
   .clothes-nav>div:nth-child(2){inset-inline-start:12px}
