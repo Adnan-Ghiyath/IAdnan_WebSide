@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>فحص الواجهات 4×3 — IAdnan Commerce</title>
+<style>
+  body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#141922;color:#f4f1e9}
+  header{padding:18px 20px 6px}
+  h1{font-size:20px;margin:0 0 6px}
+  .sub{opacity:.8;font-size:13.5px;line-height:1.7}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px}
+  button{font:inherit;font-weight:700;font-size:13.5px;border:1.5px solid #d9b56d;background:#d9b56d;color:#141922;border-radius:999px;padding:8px 16px;cursor:pointer}
+  button.ghost{background:transparent;color:#f4f1e9}
+  button:disabled{opacity:.5;cursor:wait}
+  #summary{padding:0 20px 8px;font-weight:800;font-size:16px}
+  #baseInfo{padding:0 20px 12px;font-size:13px;opacity:.85;word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:0 20px 24px}
+  .cell{background:#1d2431;border:1px solid #333f52;border-radius:14px;overflow:hidden}
+  .cell .head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:13.5px;font-weight:700}
+  .badge{border-radius:999px;padding:2px 10px;font-size:12px;background:#5a6678;color:#fff}
+  .badge.pass{background:#2e8b57}
+  .badge.fail{background:#b3261e}
+  .badge.run{background:#d9b56d;color:#141922}
+  .framebox{position:relative;background:#fff;overflow:hidden;margin:0 auto}
+  .framebox iframe{position:absolute;top:0;right:0;border:0;transform-origin:top right;background:#fff}
+  .meta{padding:8px 12px 12px;font-size:12.5px;line-height:1.8;opacity:.92;white-space:pre-wrap;word-break:break-word}
+  .meta .bad{color:#ff8a80;font-weight:700}
+  .meta .good{color:#7bd88f;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>فحص سلامة عرض الواجهات — 4 نسخ × 3 شاشات</h1>
+  <div class="sub">يُنفّذ فور فتح هذه الصفحة: يحمّل كل نسخة (عطور، ملابس، ميك أب، إلكترونيات) بثلاثة أحجام (هاتف 390، تابلت 768، لابتوب 1280) ويتحقق من: امتلاء المحتوى، صفر صور مكسورة، صفر تمرير أفقي، ظهور التنقل، ونص النسخة المتوقع. للتشغيل محلياً: شغّل خادماً ثابتاً من جذر المشروع (<span dir="ltr">npx serve .</span>) ثم افتح هذا الملف.</div>
+</header>
+<div class="bar">
+  <button id="rerunBtn" type="button">تشغيل الفحص الآن</button>
+  <button id="dlBtn" type="button" class="ghost" disabled>تنزيل التقرير JSON</button>
+</div>
+<div id="summary">بانتظار التشغيل…</div>
+<div id="baseInfo"></div>
+<div class="grid" id="grid"></div>
+<script>
+(function(){
+  var EDITIONS=[
+    {key:'perfume', name:'نسخة العطور', hash:'#/', kw:'كل ما تحتاجه'},
+    {key:'clothes', name:'نسخة الملابس', hash:'#/clothes', kw:'متجر الأناقة'},
+    {key:'makeup', name:'نسخة الميك أب', hash:'#/makeup', kw:'نسخة الجمال'},
+    {key:'electronics', name:'نسخة الإلكترونيات', hash:'#/electronics', kw:'عروض اليوم'}
+  ];
+  var VIEWPORTS=[
+    {key:'phone', name:'هاتف 390', w:390, h:844},
+    {key:'tablet', name:'تابلت 768', w:768, h:1024},
+    {key:'laptop', name:'لابتوب 1280', w:1280, h:800}
+  ];
+  var CANDIDATES=[
+    './public/commerce/demo/store/index.html',
+    './commerce/demo/store/index.html',
+    '/commerce/demo/store/index.html',
+    'src/iadnan-react/public/commerce/demo/store/index.html'
+  ];
+  var results=[];
+  var summaryEl=document.getElementById('summary');
+  var baseInfoEl=document.getElementById('baseInfo');
+  var gridEl=document.getElementById('grid');
+  var rerunBtn=document.getElementById('rerunBtn');
+  var dlBtn=document.getElementById('dlBtn');
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function findBase(){
+    var chain=Promise.resolve(null);
+    CANDIDATES.forEach(function(c){
+      chain=chain.then(function(found){
+        if(found) return found;
+        return fetch(c,{cache:'no-store'}).then(function(r){
+          if(r.ok){ try{r.body&&r.body.cancel();}catch(e){} return c.replace(/index\.html$/,''); }
+          return null;
+        }).catch(function(){return null;});
+      });
+    });
+    return chain;
+  }
+  function makeCell(ed,vp,cellW){
+    var cell=document.createElement('section');
+    cell.className='cell';
+    var scale=Math.min(1, cellW/vp.w);
+    var boxH=Math.round(vp.h*scale);
+    cell.innerHTML='<div class="head"><span>'+ed.name+' — '+vp.name+'</span><span class="badge run">جارٍ الفحص…</span></div>'+
+      '<div class="framebox" style="width:'+cellW+'px;height:'+boxH+'px"><iframe title="'+ed.name+' '+vp.name+'" style="width:'+vp.w+'px;height:'+vp.h+'px;transform:scale('+scale+')"></iframe></div>'+
+      '<div class="meta">بانتظار التحميل…</div>';
+    return {cell:cell, frame:cell.querySelector('iframe'), badge:cell.querySelector('.badge'), meta:cell.querySelector('.meta')};
+  }
+  function checkCell(base,ed,vp,ui){
+    return new Promise(function(resolve){
+      var done=false;
+      var timer=setTimeout(function(){ finish({error:'انتهت مهلة التحميل (15 ثانية)'}); },15000);
+      function finish(extra){
+        if(done) return; done=true; clearTimeout(timer);
+        sleep(3200).then(function(){
+          var m={edition:ed.key, editionName:ed.name, viewport:vp.key, viewportName:vp.name, width:vp.w, height:vp.h, pass:false, checks:{}};
+          try{
+            var w=ui.frame.contentWindow, d=ui.frame.contentDocument;
+            if(!d){ m.checks.doc='no-document'; return; }
+            var root=d.querySelector('#root');
+            m.title=d.title||'';
+            m.checks.rootLen=root?root.innerHTML.length:0;
+            var text=(d.body&&d.body.innerText)||'';
+            m.checks.textLen=text.length;
+            m.checks.keywordFound=text.indexOf(ed.kw)!==-1;
+            var imgs=Array.prototype.slice.call(d.querySelectorAll('img'));
+            m.checks.imgsTotal=imgs.length;
+            m.checks.imgsBroken=imgs.filter(function(im){return im.complete&&im.naturalWidth===0;}).length;
+            var de=d.documentElement;
+            m.checks.overflowX=de? Math.max(0, de.scrollWidth-de.clientWidth):0;
+            var navs=Array.prototype.slice.call(d.querySelectorAll('header,aside,nav'));
+            m.checks.navVisible=navs.some(function(el){var r=el.getBoundingClientRect();return r.height>0&&r.width>0;});
+            if(extra&&extra.error) m.checks.error=extra.error;
+            m.pass = m.checks.rootLen>500 && m.checks.textLen>80 && m.checks.keywordFound &&
+                     m.checks.imgsBroken===0 && m.checks.overflowX<=1 && m.checks.navVisible;
+          }catch(e){
+            m.checks.accessError=String(e&&e.message||e).slice(0,200);
+          }
+          resolve(m);
+        });
+      }
+      ui.frame.addEventListener('load',function(){ setTimeout(function(){finish({});},600); });
+      ui.frame.src=base+'index.html'+ed.hash;
+    });
+  }
+  function renderCell(m,ui){
+    ui.badge.textContent=m.pass?'ناجح PASS':'فاشل FAIL';
+    ui.badge.className='badge '+(m.pass?'pass':'fail');
+    var lines=[];
+    lines.push('العنوان: '+(m.title||'—'));
+    lines.push('طول المحتوى: '+(m.checks.rootLen!=null?m.checks.rootLen:'—')+' حرف | نص ظاهر: '+(m.checks.textLen!=null?m.checks.textLen:'—'));
+    lines.push('صور: '+(m.checks.imgsTotal!=null?m.checks.imgsTotal:0)+' | مكسورة: '+(m.checks.imgsBroken!=null?m.checks.imgsBroken:'—'));
+    lines.push('تمرير أفقي زائد: '+(m.checks.overflowX!=null?m.checks.overflowX+'px':'—'));
+    lines.push('التنقل ظاهر: '+(m.checks.navVisible?'نعم':'لا')+' | نص النسخة المتوقع: '+(m.checks.keywordFound?'موجود':'غير موجود'));
+    if(m.checks.error) lines.push('خطأ: '+m.checks.error);
+    if(m.checks.accessError) lines.push('تعذر قراءة الإطار (أصل مختلف؟): '+m.checks.accessError);
+    ui.meta.innerHTML=lines.map(function(s){
+      var bad=/مكسورة: [1-9]|تمرير أفقي زائد: [2-9]|غير موجود|التنقل ظاهر: لا/.test(s);
+      return bad? '<span class="bad">'+s+'</span>' : s;
+    }).join('\n');
+    if(m.pass) ui.meta.innerHTML+='\n<span class="good">كل الفحوص سليمة</span>';
+  }
+  function runAll(){
+    results=[]; gridEl.innerHTML=''; dlBtn.disabled=true; rerunBtn.disabled=true;
+    summaryEl.textContent='جارٍ البحث عن نسخة المتجر…';
+    return findBase().then(function(base){
+      if(!base){
+        summaryEl.textContent='لم يتم العثور على المتجر التجريبي في أي من المسارات المتوقعة.';
+        baseInfoEl.textContent='المسارات المجرّبة: '+CANDIDATES.join(' ، ')+' — شغّل خادماً ثابتاً من جذر المشروع (npx serve .) أو افتح هذا الملف من الموقع المنشور.';
+        rerunBtn.disabled=false;
+        return;
+      }
+      baseInfoEl.textContent='قاعدة المتجر المكتشفة: '+base;
+      var cellW=Math.min(360, Math.max(240, Math.floor((gridEl.clientWidth||900)/3)-16));
+      var jobs=[];
+      EDITIONS.forEach(function(ed){
+        VIEWPORTS.forEach(function(vp){
+          var ui=makeCell(ed,vp,cellW);
+          gridEl.appendChild(ui.cell);
+          jobs.push({ed:ed,vp:vp,ui:ui});
+        });
+      });
+      var passed=0;
+      var chain=Promise.resolve();
+      jobs.forEach(function(job,i){
+        chain=chain.then(function(){
+          summaryEl.textContent='فحص '+(i+1)+' من '+jobs.length+'… ('+passed+' ناجح حتى الآن)';
+          return checkCell(base,job.ed,job.vp,job.ui).then(function(m){
+            results.push(m);
+            if(m.pass) passed++;
+            renderCell(m,job.ui);
+            summaryEl.textContent='النتيجة حتى الآن: '+passed+'/'+results.length+' ناجح — بانتظار الباقي…';
+          });
+        });
+      });
+      return chain.then(function(){
+        summaryEl.textContent = passed===jobs.length
+          ? 'النتيجة النهائية: '+passed+'/'+jobs.length+' — كل الواجهات سليمة على كل الشاشات'
+          : 'النتيجة النهائية: '+passed+'/'+jobs.length+' ناجح — توجد خلايا فاشلة، راجع التفاصيل أعلاه';
+        window.__VERIFY_RESULTS__=results;
+        dlBtn.disabled=false;
+        rerunBtn.disabled=false;
+      });
+    });
+  }
+  rerunBtn.addEventListener('click',function(){ runAll(); });
+  dlBtn.addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify({generatedAt:new Date().toISOString(),summary:results.filter(function(r){return r.pass;}).length+'/'+results.length,results:results},null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='verify-3x4-report.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  });
+  document.addEventListener('DOMContentLoaded',runAll);
+  if(document.readyState!=='loading') runAll();
+})();
+</script>
+</body>
+</html>
