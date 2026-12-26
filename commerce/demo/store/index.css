@@ -95,3 +95,15 @@
 
 /* IAdnan Commerce business tagline (owner choice #2) — long phrase in clothes header: smaller mobile type so it wraps cleanly beside the logo */
 @media (max-width:900px){.clothes-side-logo strong{font-size:15px;line-height:1.45}}
+
+/* Owner round: business tagline presented strikingly (animated gold shimmer) + animated logo video replaces static logo in mobile clothes header */
+@media (max-width:900px){
+ .clothes-side-logo strong{font-size:15px;line-height:1.45;background:linear-gradient(100deg,#2b2118 0%,#8a6a35 32%,#dcbc7f 50%,#8a6a35 68%,#2b2118 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:iacTagShine 5s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.4))}
+ .clothes-side-logo strong::after{content:"";display:block;height:2px;margin-top:7px;border-radius:2px;background:linear-gradient(90deg,hsla(37,45%,45%,0),#b08d57 30%,#dcbc7f 50%,#b08d57 70%,hsla(37,45%,45%,0))}
+ @keyframes iacTagShine{0%{background-position:115% 0}50%{background-position:-25% 0}100%{background-position:115% 0}}
+ .clothes-side-logo .cl-logo-circ:has(>.iac-logo-anim){position:relative;overflow:hidden;background:#f4f1e9}
+ .clothes-side-logo .iac-logo-anim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:23% 73%;transform-origin:23% 73%;transform:translate(27%,-24%) scale(2.55);pointer-events:none}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+ .clothes-side-logo strong{animation:none;background:none;color:#2b2118;-webkit-text-fill-color:#2b2118}
+}

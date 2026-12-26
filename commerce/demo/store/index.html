@@ -137,5 +137,38 @@
   check();
 })();
 </script>
+<script>
+(function(){
+"use strict";
+var SRC="commerce/iadnan-logo-animation-BLACK.webm";
+function isNight(){return document.documentElement.getAttribute("data-theme")==="night";}
+function apply(){
+  var existing=document.querySelector(".clothes-side-logo .cl-logo-circ video.iac-logo-anim");
+  if(isNight()||!window.matchMedia("(max-width:900px)").matches){ if(existing) existing.remove(); return; }
+  var scope=document.querySelector(".clothes-side-logo .cl-logo-circ");
+  if(!scope||existing) return;
+  var v=document.createElement("video");
+  v.className="iac-logo-anim"; v.src=SRC; v.muted=true; v.playsInline=true;
+  v.setAttribute("playsinline",""); v.setAttribute("aria-hidden","true"); v.preload="auto";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  v.addEventListener("loadedmetadata",function(){
+    if(reduced){ try{v.currentTime=Math.max(0,(v.duration||4.6)-0.05);}catch(e){} }
+    else{ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+  });
+  v.addEventListener("ended",function(){
+    setTimeout(function(){ try{v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){});}catch(e){} },8000);
+  });
+  scope.appendChild(v);
+}
+function start(){
+  apply();
+  var root=document.body||document.documentElement;
+  new MutationObserver(apply).observe(root,{childList:true,subtree:true});
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  setInterval(apply,2000);
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+})();
+</script>
 </body>
 </html>
