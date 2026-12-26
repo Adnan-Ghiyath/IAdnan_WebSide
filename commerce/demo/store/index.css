@@ -126,3 +126,65 @@
 
 /* Owner fix: packages button vertically centered on screen edge (neither top nor bottom) */
 .iac-pkg-fab{top:50%;bottom:auto;transform:translateY(-50%)}
+
+/* Electronics Model 1 (owner choice 1, preserve 3D) — mobile only, tech-* scoped.
+   Animated cropped logo header + compact search + slim promos + dense square
+   product grid with circular quick-add + fixed bottom tab bar (existing footer
+   links). The 3D unboxing card (.tech-card--box / #homeDemo) is intentionally
+   NOT resized below its original media height and stays in the rail. */
+@media (max-width:900px){
+  .tech-header{flex-wrap:wrap;padding:8px 12px 10px;gap:6px}
+  .tech-logo{position:relative;overflow:hidden;width:92px;height:50px;flex:none;padding:4px;border-radius:14px;background:#f2f0e7}
+  .tech-logo img{width:100%;height:100%;object-fit:contain}
+  .tech-logo .iac-logo-anim{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;pointer-events:none}
+  .tech-cart{width:44px;height:44px;flex:none}
+  .tech-lang{width:44px;min-width:44px;min-height:44px;flex:none;padding:0}
+  .tech-signin{margin:0 0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 10px;font-size:12.5px;white-space:nowrap}
+  .tech-search{order:10;flex:1 1 100%;height:46px}
+  .tech-search input{font-size:16px;min-width:0}
+  .tech-subnav{padding:6px 12px}
+  .tech-subnav button,.tech-subnav a{min-height:38px;font-size:13.5px;white-space:nowrap}
+  .tech-cards-wrap{padding:12px 12px 2px}
+  .tech-cards{align-items:flex-start;gap:12px;padding-bottom:10px}
+  .tech-card{scroll-snap-align:start}
+  .tech-card--phone,.tech-card--desktop{height:auto;padding:14px}
+  .tech-card--phone .tech-card-media,.tech-card--desktop .tech-card-media{height:118px;min-height:0;overflow:hidden;grid-template-rows:118px}
+  .tech-card--phone .iac-media--phone,.tech-card--desktop .iac-media--desktop{height:118px;min-height:0;overflow:hidden;display:block}
+  .tech-card--phone .tech-card-media video,.tech-card--phone .tech-card-media img,
+  .tech-card--desktop .tech-card-media video,.tech-card--desktop .tech-card-media img{width:100%;height:100%;object-fit:cover}
+  .tech-card--phone h3,.tech-card--desktop h3{font-size:17px;margin:10px 0 4px}
+  .tech-card--phone p,.tech-card--desktop p{font-size:12.5px;line-height:1.6;margin:0}
+  /* 3D PRESERVED: original box height/media retained verbatim */
+  .tech-card--box{min-height:330px}
+  .tech-card--box .tech-card-media{height:175px;min-height:175px}
+  .tech-card--box .iac-media--box,.tech-card--box #homeDemo{height:100%;min-height:175px}
+  .tech-deals{padding:10px 12px 16px}
+  .tech-deals-head h2{font-size:20px}
+  .tech-pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .tech-pills::-webkit-scrollbar{display:none}
+  .tech-pill{flex:none;min-height:38px}
+  .tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tech-card-prod{padding:10px;border-radius:16px}
+  .tech-prod-media{display:block;width:100%;aspect-ratio:1/1;margin:0 0 8px;border-radius:12px;overflow:hidden;background:#f7f3ea}
+  .tech-prod-media img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+  .tech-badge-row{gap:6px;flex-wrap:wrap}
+  .tech-off-badge{font-size:11px;padding:3px 8px}
+  .tech-limited{font-size:10.5px}
+  .tech-price{flex-wrap:wrap;gap:2px 6px;align-items:baseline}
+  .tech-price b{font-size:20px}
+  .tech-list-price{font-size:12px}
+  .tech-prod-name{font-size:13.5px;line-height:1.5;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tech-stars{font-size:12px}
+  .tech-add-btn{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;inset-inline-end:8px;inset-inline-start:auto;bottom:8px;background:#0e7c86;color:#fff;box-shadow:0 6px 16px rgba(6,24,28,.35);display:flex;align-items:center;justify-content:center}
+  .tech-add-btn svg,.tech-add-btn span{display:none}
+  .tech-add-btn::after{content:"+";font-size:24px;font-weight:800;line-height:1}
+  .electronics-app{padding-bottom:84px}
+  .tech-foot-bar{position:fixed;inset-inline:0;bottom:0;z-index:90;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(6,24,28,.97);border-top:1px solid rgba(255,255,255,.16)}
+  .tech-foot-bar>img,.tech-foot-bar>small{display:none}
+  .tech-foot-links{margin:0;width:100%;display:flex;gap:4px}
+  .tech-foot-links a{flex:1;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 4px;border-radius:12px;color:#e8f2f2;font-size:11.5px;line-height:1.3;font-weight:700;text-decoration:none}
+  .tech-foot-links a::before{font-size:19px;line-height:1}
+  .tech-foot-links a:nth-child(1)::before{content:"\2302"}
+  .tech-foot-links a:nth-child(2)::before{content:"\25A6"}
+  .tech-foot-links a:nth-child(3)::before{content:"\25CE"}
+}
