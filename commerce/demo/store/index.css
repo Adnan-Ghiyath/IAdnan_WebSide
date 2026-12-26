@@ -188,3 +188,62 @@
   .tech-foot-links a:nth-child(2)::before{content:"\25A6"}
   .tech-foot-links a:nth-child(3)::before{content:"\25CE"}
 }
+
+/* Electronics v14 (owner phone feedback): wider horizontal animated logo,
+   clear language pill, uniform promo boxes reordered (desktop first, 3D
+   middle preserved, phone last) with contrasting colors, readable footer,
+   plus tech cart/gallery/toast styles (all viewports for cart+gallery). */
+.tech-header .tech-lang{font-size:13px;font-weight:800;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.45);border-radius:999px;min-width:60px;height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tech-lang svg{width:17px;height:17px;flex:none}
+.iac-tech-toast{position:fixed;inset-inline:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9995;background:#12262b;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:13px 16px;font-size:14px;font-weight:800;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.iac-tech-toast.on{opacity:1;transform:none}
+.iac-tech-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.iac-tech-thumbs button{width:64px;height:64px;flex:none;border:2px solid #ddd2bc;border-radius:12px;padding:0;background:#f7f3ea;overflow:hidden;cursor:pointer}
+.iac-tech-thumbs button.on{border-color:#0e7c86}
+.iac-tech-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.iac-tech-cartpage{position:fixed;inset:0;z-index:9000;background:#f7f2e7;color:#17211f;overflow-y:auto;padding:18px 14px calc(90px + env(safe-area-inset-bottom,0px))}
+.iac-tech-cartpage .tcp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto 14px}
+.iac-tech-cartpage h1{font-size:24px;margin:0}
+.iac-tech-cartpage .tcp-back{color:#0e7c86;font-weight:800;text-decoration:none;font-size:14px}
+.iac-tech-cartpage .tcp-wrap{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.iac-tech-cartpage .tcp-empty{background:#fffdf7;border:1px solid #e7dfcd;border-radius:16px;padding:26px 16px;text-align:center;font-weight:700;color:#5b665f}
+.iac-tech-row{display:flex;gap:12px;align-items:center;background:#fffdf7;border:1px solid #e7dfcd;border-radius:16px;padding:10px}
+.iac-tech-row img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:#f7f3ea;flex:none}
+.iac-tech-row .tcp-info{flex:1;min-width:0}
+.iac-tech-row .tcp-name{font-weight:800;font-size:14px;line-height:1.5}
+.iac-tech-row .tcp-price{color:#0e7c86;font-weight:800;font-size:14px;margin-top:2px}
+.iac-tech-row .tcp-qty{display:flex;align-items:center;gap:8px}
+.iac-tech-row .tcp-qty button{width:36px;height:36px;border-radius:50%;border:1px solid #d9c6a9;background:#fff;font-size:17px;font-weight:800;cursor:pointer;color:#17211f}
+.iac-tech-row .tcp-qty b{min-width:20px;text-align:center}
+.iac-tech-row .tcp-remove{border:0;background:none;color:#b3261e;font-size:20px;cursor:pointer;padding:6px}
+.iac-tech-cartpage .tcp-total{display:flex;justify-content:space-between;align-items:center;background:#12262b;color:#fff;border-radius:16px;padding:14px 16px;font-weight:800;font-size:16px}
+.iac-tech-cartpage .tcp-checkout{width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(135deg,#12a594,#0e7c86);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.iac-tech-cartpage .tcp-note{text-align:center;font-size:12.5px;color:#6b7a72;line-height:1.7}
+@media (max-width:900px){
+  .tech-header{gap:6px 4px}
+  .tech-logo{width:118px!important;height:54px}
+  .tech-logo .iac-logo-anim{object-fit:cover;object-position:50% 40%}
+  .tech-signin{font-size:12px;padding:8px 9px}
+  .tech-cards{align-items:stretch}
+  .tech-card{flex:0 0 268px;width:268px;height:330px}
+  .tech-card--desktop{order:1;background:linear-gradient(155deg,#08333d,#0e7c86 58%,#14919b);color:#fff}
+  .tech-card--box{order:2;background:linear-gradient(155deg,#211a13,#3a2a18 55%,#6b4a22);color:#fff}
+  .tech-card--phone{order:3;background:linear-gradient(155deg,#6d28d9,#c026d3 55%,#ec4899);color:#fff}
+  .tech-card--phone p,.tech-card--desktop p,.tech-card--box p{color:rgba(255,255,255,.92)}
+  .tech-card--phone .tech-card-media,.tech-card--desktop .tech-card-media{height:198px;min-height:0;overflow:hidden;grid-template-rows:198px;margin-top:auto}
+  .tech-card--phone .iac-media--phone,.tech-card--desktop .iac-media--desktop{height:198px;min-height:0;overflow:hidden;display:block}
+  .tech-card--phone h3,.tech-card--desktop h3{font-size:19px;margin:10px 0 5px}
+  .tech-card--phone p,.tech-card--desktop p{font-size:14px;line-height:1.65;margin:0}
+  .tech-foot-cols h4{color:#f3d9a4}
+  .tech-foot-cols a{color:#f4fbfb}
+  .tech-foot-cols p{color:#cfe3e3}
+  .tech-foot-cta p{color:#d7e8e8}
+  .tech-foot-cta h3{color:#ffffff}
+}
+
+/* Electronics v15 (owner order correction): promo box order on all widths —
+   1) store video/dashboard box (امتلك متجرك), 2) notifications,
+   3) 3D unboxing box last in its place. Sizes/interaction unchanged. */
+.tech-card--desktop{order:1}
+.tech-card--phone{order:2}
+.tech-card--box{order:3}

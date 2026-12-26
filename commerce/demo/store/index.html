@@ -204,6 +204,182 @@ function start(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
 })();
 </script>
+<script>
+/* Electronics v14: working local cart + product gallery (detail crops) */
+(function(){
+"use strict";
+var KEY="iac-tech-cart-v1", toastTimer=null, lastManual=0;
+function en(){return (document.documentElement.lang||"").toLowerCase().indexOf("en")===0;}
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}
+function totalQty(c){return c.reduce(function(s,i){return s+(+i.qty||0);},0);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function num(t){var m=String(t||"").replace(/[^0-9]/g,"");return m?parseInt(m,10):0;}
+function fmt(n){return Number(n||0).toLocaleString("en-US");}
+function syncCount(){var c=load(),n=totalQty(c);document.querySelectorAll(".tech-cart-count").forEach(function(el){el.textContent=n>99?"99+":String(n);});}
+function toast(msg){
+  var t=document.querySelector(".iac-tech-toast");
+  if(!t){t=document.createElement("div");t.className="iac-tech-toast";document.body.appendChild(t);}
+  t.textContent=msg; t.classList.add("on");
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("on");},2300);
+}
+function scheduleThumb(item){
+  try{
+    var src=item.image, im=new Image();
+    im.onload=function(){
+      try{
+        var cv=document.createElement("canvas");cv.width=160;cv.height=160;
+        var sw=Math.floor(Math.min(im.naturalWidth,im.naturalHeight)*0.92);
+        var sx=Math.floor((im.naturalWidth-sw)/2), sy=Math.floor((im.naturalHeight-sw)/2);
+        cv.getContext("2d").drawImage(im,sx,sy,sw,sw,0,0,160,160);
+        var url=cv.toDataURL("image/jpeg",0.72), c=load();
+        c.forEach(function(i){if(i.id===item.id)i.image=url;});
+        save(c); renderCartPage(true);
+      }catch(e){}
+    };
+    im.src=src;
+  }catch(e){}
+}
+function thumbFor(item){
+  if(!item.image||item.image.indexOf("data:")!==0)return item.image;
+  try{
+    var img=document.querySelector('a[href*="/product/'+item.id+'"] img')||document.querySelector(".tech-detail-img");
+    if(!img||!img.naturalWidth){scheduleThumb(item);return "commerce/electronics/"+item.id+".jpg";}
+    var cv=document.createElement("canvas");cv.width=160;cv.height=160;
+    var sw=Math.floor(Math.min(img.naturalWidth,img.naturalHeight)*0.92);
+    var sx=Math.floor((img.naturalWidth-sw)/2), sy=Math.floor((img.naturalHeight-sw)/2);
+    cv.getContext("2d").drawImage(img,sx,sy,sw,sw,0,0,160,160);
+    return cv.toDataURL("image/jpeg",0.72);
+  }catch(e){return "commerce/electronics/"+item.id+".jpg";}
+}
+function addItem(item,goCart){
+  if(!item||!item.id)return;
+  var c=load(),found=null;
+  c.forEach(function(i){if(i.id===item.id)found=i;});
+  if(found)found.qty=(+found.qty||0)+1; else {item.qty=1;item.image=thumbFor(item);c.push(item);}
+  save(c); syncCount();
+  toast(en()?"Added to cart":"تمت الإضافة إلى العربة");
+  if(goCart){setTimeout(function(){location.hash="#/electronics/cart";},350);}
+}
+function cardItem(btn){
+  var card=btn.closest(".tech-card-prod"); if(!card)return null;
+  var href=card.getAttribute("href")||"", id=href.split("/").pop();
+  var img=card.querySelector(".tech-prod-media img");
+  var nameEl=card.querySelector(".tech-prod-name");
+  var priceEl=card.querySelector(".tech-price b");
+  var oldEl=card.querySelector(".tech-list-price del");
+  return {id:id, ar:nameEl?nameEl.textContent.trim():"", en:nameEl?nameEl.textContent.trim():"", price:num(priceEl&&priceEl.textContent), oldPrice:num(oldEl&&oldEl.textContent), image:img?(img.currentSrc||img.src):""};
+}
+function detailItem(){
+  var h=(location.hash||"").split("?")[0], id=h.split("/").pop();
+  var img=document.querySelector(".tech-detail-img");
+  var nameEl=document.querySelector(".tech-detail-main h1");
+  var priceEl=document.querySelector(".tech-detail-price .tech-price b");
+  var oldEl=document.querySelector(".tech-detail-price .tech-list-price del");
+  return {id:id, ar:nameEl?nameEl.textContent.trim():"", en:nameEl?nameEl.textContent.trim():"", price:num(priceEl&&priceEl.textContent), oldPrice:num(oldEl&&oldEl.textContent), image:img?(img.currentSrc||img.src):""};
+}
+document.addEventListener("click",function(e){
+  var addBtn=e.target.closest?e.target.closest(".tech-add-btn"):null;
+  if(addBtn){e.preventDefault();e.stopPropagation();addItem(cardItem(addBtn),false);return;}
+  var buyBtn=e.target.closest?e.target.closest(".tech-buy-btn"):null;
+  if(buyBtn){e.preventDefault();e.stopPropagation();addItem(detailItem(),buyBtn.classList.contains("orange"));}
+},true);
+/* --- cart page overlay (route #/electronics/cart) --- */
+function cartPageHTML(c){
+  var E=en();
+  var head='<div class="tcp-head"><h1>'+(E?"Cart":"العربة")+'</h1><a class="tcp-back" href="#/electronics">'+(E?"Continue shopping":"متابعة التسوق")+'</a></div>';
+  if(!c.length)return head+'<div class="tcp-wrap"><div class="tcp-empty">'+(E?"Your cart is empty.":"عربتك فارغة.")+'<br><a class="tcp-back" href="#/electronics">'+(E?"Browse products":"تصفح المنتجات")+'</a></div></div>';
+  var sum=0, rows=c.map(function(i){
+    sum+=(+i.price||0)*(+i.qty||0);
+    var nm=E?(i.en||i.ar):(i.ar||i.en);
+    return '<div class="iac-tech-row"><img alt="" src="'+esc(i.image)+'"><div class="tcp-info"><div class="tcp-name">'+esc(nm)+'</div><div class="tcp-price">'+fmt(i.price)+' '+(E?"AED":"د.إ")+'</div></div><div class="tcp-qty"><button type="button" data-act="dec" data-id="'+esc(i.id)+'">−</button><b>'+i.qty+'</b><button type="button" data-act="inc" data-id="'+esc(i.id)+'">+</button></div><button type="button" class="tcp-remove" data-act="rm" data-id="'+esc(i.id)+'" aria-label="×">×</button></div>';
+  }).join("");
+  return head+'<div class="tcp-wrap">'+rows+'<div class="tcp-total"><span>'+(E?"Total":"المجموع")+'</span><span>'+fmt(sum)+' '+(E?"AED":"د.إ")+'</span></div><button type="button" class="tcp-checkout" id="iacTcpCheckout">'+(E?"Checkout":"إتمام الشراء")+'</button><div class="tcp-note">'+(E?"Demo cart saved on this device only.":"عربة تجريبية محفوظة على هذا الجهاز فقط.")+'</div></div>';
+}
+function renderCartPage(force){
+  var on=(location.hash||"").split("?")[0]==="#/electronics/cart";
+  var old=document.querySelector(".iac-tech-cartpage");
+  if(!on){if(old)old.remove();return;}
+  var c=load(), sig=JSON.stringify(c);
+  if(old&&!force&&old.dataset.sig===sig)return;
+  if(!old){old=document.createElement("div");old.className="iac-tech-cartpage";document.body.appendChild(old);}
+  old.dataset.sig=sig; old.innerHTML=cartPageHTML(c);
+  old.querySelectorAll("button[data-act]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-id"), act=b.getAttribute("data-act"), cc=load();
+      cc=cc.filter(function(i){return i.id!==id||act!=="rm";});
+      cc.forEach(function(i){if(i.id===id){if(act==="inc")i.qty=(+i.qty||0)+1; if(act==="dec")i.qty=(+i.qty||0)-1;}});
+      cc=cc.filter(function(i){return (+i.qty||0)>0;});
+      save(cc); syncCount(); renderCartPage(true);
+    });
+  });
+  var co=old.querySelector("#iacTcpCheckout");
+  if(co)co.addEventListener("click",function(){toast(en()?"Demo store — checkout is not available yet":"متجر تجريبي — إتمام الطلب غير متاح بعد");});
+}
+/* --- product gallery: main photo + detail crops of the same photo --- */
+function cropURL(img,fx,fy,size){
+  try{
+    var nw=img.naturalWidth,nh=img.naturalHeight; if(!nw||!nh)return null;
+    var sw=Math.floor(nw*size),sh=Math.floor(nh*size);
+    var sx=Math.max(0,Math.min(nw-sw,Math.floor(nw*fx-sw/2)));
+    var sy=Math.max(0,Math.min(nh-sh,Math.floor(nh*fy-sh/2)));
+    var cv=document.createElement("canvas");cv.width=800;cv.height=800;
+    cv.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,800,800);
+    return cv.toDataURL("image/jpeg",0.85);
+  }catch(e){return null;}
+}
+function buildGallery(img){
+  if(img.dataset.iacGal)return;
+  var orig=img.currentSrc||img.src; if(!orig)return;
+  img.dataset.iacGal="1"; img.dataset.orig=orig;
+  var views=[orig];
+  [ [0.5,0.5,0.55], [0.5,0.34,0.5], [0.5,0.66,0.5] ].forEach(function(v){var u=cropURL(img,v[0],v[1],v[2]); if(u)views.push(u);});
+  var wrap=document.createElement("div"); wrap.className="iac-tech-thumbs";
+  views.forEach(function(src,idx){
+    var b=document.createElement("button"); b.type="button"; if(idx===0)b.className="on";
+    b.setAttribute("aria-label",(en()?"Photo ":"صورة ")+(idx+1));
+    var im=document.createElement("img"); im.src=src; im.alt=""; b.appendChild(im);
+    b.addEventListener("click",function(){
+      lastManual=Date.now(); img.src=src;
+      wrap.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
+    });
+    wrap.appendChild(b);
+  });
+  if(views.length>1&&img.parentElement)img.parentElement.insertBefore(wrap,img.nextSibling);
+}
+function setupGallery(){
+  if((location.hash||"").indexOf("/electronics/product/")<0)return;
+  var img=document.querySelector(".tech-detail-img"); if(!img||img.dataset.iacGal)return;
+  if(img.complete&&img.naturalWidth>0)buildGallery(img);
+  else img.addEventListener("load",function(){buildGallery(img);},{once:true});
+}
+function rotateGallery(){
+  if(Date.now()-lastManual<7000)return;
+  var wrap=document.querySelector(".iac-tech-thumbs"); if(!wrap)return;
+  var btns=wrap.querySelectorAll("button"); if(btns.length<2)return;
+  var idx=0; btns.forEach(function(b,i){if(b.classList.contains("on"))idx=i;});
+  btns[(idx+1)%btns.length].click();
+}
+setInterval(rotateGallery,4000);
+/* --- honest demo texts after cart works --- */
+function fixTexts(){
+  var E=en();
+  document.querySelectorAll(".tech-buybox small").forEach(function(el){
+    if(el.dataset.iacDone)return;
+    if(/غير متاح|not available/i.test(el.textContent)){el.dataset.iacDone="1";el.textContent=E?"Illustrative photos and prices · Demo cart saved on this device":"صور وأسعار توضيحية · عربة تجريبية محفوظة على هذا الجهاز";}
+  });
+  document.querySelectorAll(".tech-foot-bar small").forEach(function(el){
+    if(el.dataset.iacDone)return;
+    if(/غير قابلة للطلب|cannot be ordered/i.test(el.textContent)){el.dataset.iacDone="1";el.textContent=E?"Electronics demo · Illustrative photos and prices · Add items to your cart to try the experience":"نسخة إلكترونيات تجريبية · صور وأسعار توضيحية · أضف المنتجات إلى عربتك لتجربة الشراء";}
+  });
+}
+function tick(){syncCount();fixTexts();setupGallery();renderCartPage(false);}
+window.addEventListener("hashchange",function(){setTimeout(function(){tick();},60);});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){tick();setInterval(tick,900);});
+else {tick();setInterval(tick,900);}
+})();
+</script>
 <a class="iac-pkg-fab" id="iacPkgFab" href="../../../?/commerce/pricing" aria-label="الباقات">
   <span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20.59 13.41 12 22 2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg><span class="dot"></span></span>
   <span class="pill" id="iacPkgPill">الباقات</span>
