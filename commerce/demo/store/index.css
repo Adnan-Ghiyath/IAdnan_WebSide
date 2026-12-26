@@ -107,3 +107,22 @@
 @media (max-width:900px) and (prefers-reduced-motion:reduce){
  .clothes-side-logo strong{animation:none;background:none;color:#2b2118;-webkit-text-fill-color:#2b2118}
 }
+
+/* Owner fix: cropped logo video (no transform zoom) — plain cover fill, JS adds .iac-anim-on */
+@media (max-width:900px){
+ .clothes-side-logo .iac-logo-anim{transform:none;object-fit:contain;object-position:50% 50%}
+ .clothes-side-logo .cl-logo-circ.iac-anim-on{position:relative;overflow:hidden;background:#f2f0e7}
+}
+
+/* Packages floating button (owner choice #4) — all demo store editions */
+.iac-pkg-fab{position:fixed;left:14px;bottom:20px;z-index:9998;display:flex;align-items:center;direction:ltr;text-decoration:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.iac-pkg-fab .circ{width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#2b2118,#17100a);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.45);color:#f3dfae;flex:none}
+.iac-pkg-fab .circ svg{width:24px;height:24px}
+.iac-pkg-fab .dot{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#e0483e;border:2px solid #fff8ef;animation:iacPkgDot 1.6s ease-in-out infinite}
+@keyframes iacPkgDot{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.iac-pkg-fab .pill{background:#fff8ef;color:#20150c;font-weight:800;font-size:14px;line-height:1;padding:12px 16px;border-radius:999px;margin-left:-9px;box-shadow:0 8px 20px rgba(0,0,0,.3);border:1px solid #e8d5b8;white-space:nowrap}
+@media (max-width:900px){.iac-pkg-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.iac-pkg-fab .dot{animation:none}}
+
+/* Owner fix: packages button vertically centered on screen edge (neither top nor bottom) */
+.iac-pkg-fab{top:50%;bottom:auto;transform:translateY(-50%)}
