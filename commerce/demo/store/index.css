@@ -247,3 +247,13 @@
 .tech-card--desktop{order:1}
 .tech-card--phone{order:2}
 .tech-card--box{order:3}
+
+/* Electronics v17 (owner evaluation): readable footer headings on ALL widths
+   + "نسخ أخرى" column made attention-grabbing (gold heading + pill links). */
+.tech-foot-cols h4{color:#f3d9a4}
+.tech-foot-cols a{color:#f4fbfb}
+.tech-foot-cols p{color:#cfe3e3}
+.tech-foot-cta p{color:#d7e8e8}
+.tech-foot-cols>div:last-child h4{color:#ffd98a;font-size:18px;font-weight:900;letter-spacing:.01em}
+.tech-foot-cols>div:last-child a{display:block;background:linear-gradient(135deg,rgba(240,199,120,.22),rgba(20,145,155,.20));border:1px solid rgba(255,217,138,.55);border-radius:12px;padding:7px 10px;margin:2px 0;color:#ffe9b8;font-weight:800;font-size:13.5px;line-height:1.55;text-decoration:none}
+.tech-foot-cols>div:last-child a:hover{background:linear-gradient(135deg,rgba(240,199,120,.38),rgba(20,145,155,.32));color:#ffffff}

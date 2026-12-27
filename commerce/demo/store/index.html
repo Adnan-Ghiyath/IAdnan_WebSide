@@ -393,20 +393,20 @@ function apply(){
   var cols=document.querySelectorAll(".tech-foot-cols > div");
   if(cols.length>=2){
     var c1=cols[0], c2=cols[1];
-    if(c1.dataset.iacV16!==lang){
-      c1.dataset.iacV16=lang;
+    if(c1.dataset.iacV17!==lang){
+      c1.dataset.iacV17=lang;
       c1.innerHTML="<h4>"+(E?"About us":"تعرّف علينا")+"</h4>"
-        +'<a href="https://iadnan.com/commerce" target="_blank" rel="noopener">'+(E?"Program details":"تفاصيل البرنامج")+"</a>"
-        +'<a href="https://iadnan.com/" target="_blank" rel="noopener">'+(E?"Previous live work":"التجارب الحية السابقة")+"</a>"
-        +'<a href="https://iadnan.com/" target="_blank" rel="noopener">'+(E?"Home page — iadnan.com":"الصفحة الرئيسية — iadnan.com")+"</a>"
+        +'<a href="https://iadnan.com/commerce/demo/store/index.html" target="_blank" rel="noopener">'+(E?"Program details":"تفاصيل البرنامج")+"</a>"
+        +'<a href="https://iadnan.com/commerce/demo/store/index.html#/electronics" target="_blank" rel="noopener">'+(E?"Previous live work":"التجارب الحية السابقة")+"</a>"
+        +'<a href="https://iadnan.com/community" target="_blank" rel="noopener">'+(E?"Community — iadnan.com":"مجتمع iadnan.com")+"</a>"
         +"<p>"+(E?"Integrated store systems by Adnan.":"أنظمة متاجر متكاملة من عدنان.")+"</p>";
     }
-    if(c2.dataset.iacV16!==lang){
-      c2.dataset.iacV16=lang;
+    if(c2.dataset.iacV17!==lang){
+      c2.dataset.iacV17=lang;
       c2.innerHTML="<h4>"+(E?"Get your own edition":"اشترِ نسختك الخاصة")+"</h4>"
         +'<a href="https://iadnan.com/commerce/pricing" data-iac-pricing="1" target="_blank" rel="noopener">'+(E?"Packages & pricing":"إدارة الباقات والأسعار")+"</a>"
         +'<a href="https://iadnan.com/commerce" target="_blank" rel="noopener">'+(E?"Discover the program":"تعرّف على البرنامج")+"</a>"
-        +'<a href="https://iadnan.com/" target="_blank" rel="noopener">عدنان | IAdnan Commerce</a>';
+        +'<a href="https://iadnan.com/commerce" target="_blank" rel="noopener">عدنان | IAdnan Commerce</a>';
     }
   }
   /* 2) make every legacy clean-path footer link work in the hash store */
