@@ -259,5 +259,11 @@
 .tech-foot-cols>div:last-child a:hover{background:linear-gradient(135deg,rgba(240,199,120,.38),rgba(20,145,155,.32));color:#ffffff}
 
 /* Electronics v18 (owner test corrections): design button under "تعرّف علينا". */
-.tech-foot-cols a.iac-foot-design-btn{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:999px;border:1px solid rgba(243,217,164,.6);background:linear-gradient(135deg,rgba(240,199,120,.25),rgba(20,145,155,.25));color:#ffe9b8;font-weight:800;font-size:13.5px;text-decoration:none;line-height:1.5}
-.tech-foot-cols a.iac-foot-design-btn:hover{background:linear-gradient(135deg,rgba(240,199,120,.42),rgba(20,145,155,.38));color:#ffffff}
+.tech-foot-cols a.iac-foot-design-btn{display:inline-block;margin-top:8px;padding:7px 10px;border-radius:12px;border:1px solid rgba(255,217,138,.55);background:linear-gradient(135deg,rgba(240,199,120,.22),rgba(20,145,155,.20));color:#ffe9b8;font-weight:800;font-size:13.5px;text-decoration:none;line-height:1.55}
+.tech-foot-cols a.iac-foot-design-btn:hover{background:linear-gradient(135deg,rgba(240,199,120,.38),rgba(20,145,155,.32));color:#ffffff}
+
+/* Electronics v19 (owner): header nav buttons + deals anchor offset. */
+.iac-head-nav2{display:inline-flex;gap:6px;align-items:center}
+.iac-head-nav2 a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;background:linear-gradient(135deg,#f6d488,#d9a441);color:#3a2a08;font-weight:800;font-size:13px;text-decoration:none;border:1px solid rgba(58,42,8,.25);white-space:nowrap}
+.iac-head-nav2 a:hover{filter:brightness(1.07)}
+#tech-deals{scroll-margin-top:84px}

@@ -438,6 +438,60 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 else startFooter16();
 })();
 </script>
+<script>
+/* Electronics v19 (owner): 1) 3D card copy = any 3D work you want (not selling a box),
+   2) header account pill replaced by العطور + العروض buttons,
+   3) edition switches land at the header (scroll to top). */
+(function(){
+"use strict";
+function en(){return (document.documentElement.lang||"").toLowerCase().indexOf("en")===0;}
+function apply(){
+  var E=en();
+  var box=document.querySelector(".tech-card--box");
+  if(box){
+    var h=box.querySelector("h3"), p=box.querySelector("p");
+    var wantH=E?"Any 3D showcase you want for your product":"أي عرض ثلاثي الأبعاد تريده لمنتجك";
+    var wantP=E?"A live example of the 3D work we build for you: drag and rotate the product to explore it from every angle — whatever 3D piece your brand needs, we craft it to order.":"هذا مثال حيّ لعملٍ ثلاثيّ الأبعاد ننفّذه لك: اسحب المنتج ودوّره واستكشفه من كل زاوية — أيًّا كان العمل الثلاثيّ الذي تحتاجه لعلامتك، نصنعه على مقاسك.";
+    if(h&&h.textContent.trim()!==wantH)h.textContent=wantH;
+    if(p&&p.textContent.trim()!==wantP)p.textContent=wantP;
+  }
+  var signin=document.querySelector(".tech-header .tech-signin");
+  if(signin){
+    if(signin.style.display!=="none")signin.style.display="none";
+    var nav=document.querySelector(".iac-head-nav2");
+    if(!nav){
+      nav=document.createElement("span");
+      nav.className="iac-head-nav2";
+      nav.innerHTML='<a href="#/">'+(E?"Perfumes":"العطور")+"</a>"+'<a href="#/electronics" data-iac-offers="1">'+(E?"Offers":"العروض")+"</a>";
+      signin.parentElement.insertBefore(nav,signin);
+    }else{
+      var a1=nav.querySelector('a[href="#/"]'), a2=nav.querySelector("a[data-iac-offers]");
+      if(a1&&a1.textContent.trim()!==(E?"Perfumes":"العطور"))a1.textContent=E?"Perfumes":"العطور";
+      if(a2&&a2.textContent.trim()!==(E?"Offers":"العروض"))a2.textContent=E?"Offers":"العروض";
+    }
+  }
+}
+document.addEventListener("click",function(e){
+  var navA=e.target.closest?e.target.closest(".iac-head-nav2 a"):null;
+  if(navA&&!navA.hasAttribute("data-iac-offers")){e.preventDefault();location.hash=navA.getAttribute("href")||"#/";return;}
+  var a=e.target.closest?e.target.closest("[data-iac-offers]"):null;
+  if(!a)return;
+  e.preventDefault();
+  function goDeals(){var t=document.getElementById("tech-deals");if(t){t.scrollIntoView({block:"start"});return true;}return false;}
+  if(location.hash!=="#/electronics")location.hash="#/electronics";
+  var n=0;(function poll(){if(goDeals())return;if(++n<20)setTimeout(poll,150);})();
+},true);
+function segOf(h){return (h||"").replace(/^#\/?/,"").split("/")[0];}
+var lastSeg=segOf(location.hash);
+window.addEventListener("hashchange",function(){
+  var s=segOf(location.hash);
+  if(s!==lastSeg){lastSeg=s;[0,60,200,400].forEach(function(t){setTimeout(function(){window.scrollTo(0,0);if(document.documentElement)document.documentElement.scrollTop=0;},t);});}
+});
+function start19(){apply();setInterval(apply,900);try{new MutationObserver(apply).observe(document.body||document.documentElement,{childList:true,subtree:true});}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start19);
+else start19();
+})();
+</script>
 <a class="iac-pkg-fab" id="iacPkgFab" href="../../../?/commerce/pricing" aria-label="الباقات">
   <span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20.59 13.41 12 22 2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg><span class="dot"></span></span>
   <span class="pill" id="iacPkgPill">الباقات</span>
