@@ -439,9 +439,9 @@ else startFooter16();
 })();
 </script>
 <script>
-/* Electronics v19 (owner): 1) 3D card copy = any 3D work you want (not selling a box),
-   2) header account pill replaced by العطور + العروض buttons,
-   3) edition switches land at the header (scroll to top). */
+/* v20 (owner): 3D card copy (from v19) + perfumes header gold حسابي pill replaced by
+   العطور/العروض + gentle edition-switch-to-header (single scroll, cancelled by user touch)
+   + clothes men/women presses raise to header. Electronics signin restored. */
 (function(){
 "use strict";
 function en(){return (document.documentElement.lang||"").toLowerCase().indexOf("en")===0;}
@@ -455,38 +455,47 @@ function apply(){
     if(h&&h.textContent.trim()!==wantH)h.textContent=wantH;
     if(p&&p.textContent.trim()!==wantP)p.textContent=wantP;
   }
-  var signin=document.querySelector(".tech-header .tech-signin");
-  if(signin){
-    if(signin.style.display!=="none")signin.style.display="none";
-    var nav=document.querySelector(".iac-head-nav2");
-    if(!nav){
-      nav=document.createElement("span");
-      nav.className="iac-head-nav2";
-      nav.innerHTML='<a href="#/">'+(E?"Perfumes":"العطور")+"</a>"+'<a href="#/electronics" data-iac-offers="1">'+(E?"Offers":"العروض")+"</a>";
-      signin.parentElement.insertBefore(nav,signin);
-    }else{
-      var a1=nav.querySelector('a[href="#/"]'), a2=nav.querySelector("a[data-iac-offers]");
-      if(a1&&a1.textContent.trim()!==(E?"Perfumes":"العطور"))a1.textContent=E?"Perfumes":"العطور";
-      if(a2&&a2.textContent.trim()!==(E?"Offers":"العروض"))a2.textContent=E?"Offers":"العروض";
+  var segHere=(location.hash||"").replace(/^#\/?/,"").split("/")[0];
+  if(segHere!=="clothes"&&segHere!=="makeup"){
+    var acct=document.querySelector("header .iac-account-btn")||document.querySelector(".iac-account-btn");
+    if(acct){
+      if(acct.style.display!=="none")acct.style.display="none";
+      var nav=document.querySelector(".iac-head-nav2[data-iac-headnav]");
+      if(!nav){
+        nav=document.createElement("span");
+        nav.className="iac-head-nav2";
+        nav.setAttribute("data-iac-headnav","1");
+        nav.innerHTML='<a href="#/perfumes">'+(E?"Perfumes":"العطور")+"</a>"+'<a href="#/offers">'+(E?"Offers":"العروض")+"</a>";
+        acct.parentElement.insertBefore(nav,acct);
+      }else{
+        var a1=nav.querySelector('a[href="#/perfumes"]'), a2=nav.querySelector('a[href="#/offers"]');
+        if(a1&&a1.textContent.trim()!==(E?"Perfumes":"العطور"))a1.textContent=E?"Perfumes":"العطور";
+        if(a2&&a2.textContent.trim()!==(E?"Offers":"العروض"))a2.textContent=E?"Offers":"العروض";
+      }
     }
   }
 }
+var topTimer=null, pendingTop=false;
+function scheduleTop(){if(topTimer)clearTimeout(topTimer);topTimer=setTimeout(function(){topTimer=null;try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}},150);}
+function cancelTop(){if(topTimer){clearTimeout(topTimer);topTimer=null;}pendingTop=false;}
+function segOf(h){return (h||"").replace(/^#\/?/,"").split("/")[0];}
 document.addEventListener("click",function(e){
   var navA=e.target.closest?e.target.closest(".iac-head-nav2 a"):null;
-  if(navA&&!navA.hasAttribute("data-iac-offers")){e.preventDefault();location.hash=navA.getAttribute("href")||"#/";return;}
-  var a=e.target.closest?e.target.closest("[data-iac-offers]"):null;
-  if(!a)return;
-  e.preventDefault();
-  function goDeals(){var t=document.getElementById("tech-deals");if(t){t.scrollIntoView({block:"start"});return true;}return false;}
-  if(location.hash!=="#/electronics")location.hash="#/electronics";
-  var n=0;(function poll(){if(goDeals())return;if(++n<20)setTimeout(poll,150);})();
+  if(navA){e.preventDefault();pendingTop=true;scheduleTop();location.hash=navA.getAttribute("href")||"#/";return;}
+  var a=e.target.closest?e.target.closest("a, button"):null;
+  if(a){
+    if(a.closest&&a.closest(".clothes-nav")){pendingTop=true;scheduleTop();return;}
+    if(a.tagName==="A"){
+      var href=a.getAttribute("href")||"";
+      if(href.indexOf("#")===0){
+        var ts=segOf(href), cs=segOf(location.hash), eds=["","clothes","electronics","makeup","perfumes"];
+        if(ts!==cs&&eds.indexOf(ts)>=0)pendingTop=true;
+      }
+    }
+  }
 },true);
-function segOf(h){return (h||"").replace(/^#\/?/,"").split("/")[0];}
-var lastSeg=segOf(location.hash);
-window.addEventListener("hashchange",function(){
-  var s=segOf(location.hash);
-  if(s!==lastSeg){lastSeg=s;[0,60,200,400].forEach(function(t){setTimeout(function(){window.scrollTo(0,0);if(document.documentElement)document.documentElement.scrollTop=0;},t);});}
-});
+window.addEventListener("hashchange",function(){if(pendingTop){pendingTop=false;scheduleTop();}});
+["pointerdown","wheel","touchmove"].forEach(function(ev){window.addEventListener(ev,function(){cancelTop();},{passive:true});});
 function start19(){apply();setInterval(apply,900);try{new MutationObserver(apply).observe(document.body||document.documentElement,{childList:true,subtree:true});}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start19);
 else start19();
